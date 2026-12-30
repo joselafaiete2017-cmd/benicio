@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Você recebeu um presente!</title>
+<meta property="og:title" content="Você recebeu um convite especial!">
+<meta property="og:description" content="Toque na caixa para descobrir a surpresa.">
+<meta name="theme-color" content="#f6c33b">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div id="fundo" aria-hidden="true"></div>
+<div id="magia" aria-hidden="true"></div>
+<canvas id="confete" aria-hidden="true"></canvas>
+
+<div id="mergulho" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
+
+<nav id="controles">
+  <button id="btnSom" type="button" aria-pressed="true">🔊 <span>Sons</span></button>
+  <button id="btnMusica" type="button" aria-pressed="false">🎵 <span>Música</span></button>
+</nav>
+
+<section id="abertura">
+  <header>
+    <h1>Tem uma surpresa muito especial esperando por você!</h1>
+    <p>Toque na caixa para descobrir!</p>
+  </header>
+  <div id="camera">
+    <div id="palco">
+      <div id="sombra"></div>
+      <div id="interior"></div>
+      <div id="carta" role="group" aria-label="Convite">
+        <p class="c-sobre">Você está convidado!</p>
+        <p class="c-festa">Festa de aniversário de</p>
+        <p class="c-nome" data-cfg="nome"></p>
+        <p class="c-idade"><span data-cfg="idade"></span> <span id="cAninhos">aninhos!</span></p>
+        <p class="c-quando"><span id="cData"></span><span id="cHora"></span></p>
+        <button id="verConvite" type="button">Abrir o convite</button>
+      </div>
+      <div id="cartinha" aria-hidden="true"><small>Vai ter festa!</small><b data-cfg="nome"></b><span>você está convidado</span><em>✦ ❀ ✦</em></div>
+      <div id="caixa">
+        <div id="vao"></div>
+        <div id="porta"><i></i></div>
+        <div class="fita"></div>
+      </div>
+      <div id="tampa"><div class="fita"></div></div>
+      <svg id="cordas" viewBox="0 0 100 125" preserveAspectRatio="none"></svg>
+      <svg id="laco" viewBox="0 0 200 110"></svg>
+      <i id="sombraBento"></i>
+      <div id="bento"></div>
+      <button id="tocar" type="button" aria-label="Abrir o presente"></button>
+    </div>
+  </div>
+  <button id="pular" type="button" hidden>Pular animação</button>
+</section>
+
+<main id="convite" hidden>
+  <section class="capa">
+    <div class="bandeirinhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="sobre">Vai ter festa!</p>
+    <h2 data-cfg="tituloPrincipal" tabindex="-1"></h2>
+    <div class="heroi">
+      <span class="balao b1"></span><span class="balao b2"></span><span class="balao b3"></span><span class="balao b4"></span>
+      <div class="janela"><img data-img="principal" alt="Ursinho Pooh"></div>
+      <p class="medalha"><b data-cfg="idade"></b><span id="aninhos">aninhos!</span></p>
+    </div>
+    <div class="faixa"><p class="nome" data-cfg="nome"></p></div>
+    <div class="divisor" aria-hidden="true">✦ ❀ ✦</div>
+    <p class="texto" data-cfg="textoConvite"></p>
+    <button class="grande confirmar" type="button">CONFIRMAR PRESENÇA</button>
+  </section>
+
+  <section class="cartao info">
+    <h3>Informações da festa</h3>
+    <dl>
+      <div><dt>🎂 Aniversariante</dt><dd data-cfg="nome"></dd></div>
+      <div><dt>🎈 Idade</dt><dd data-cfg="idade"></dd></div>
+      <div><dt>📅 Data</dt><dd id="vData"></dd></div>
+      <div><dt>🕒 Horário</dt><dd id="vHora"></dd></div>
+      <div><dt>🏡 Local</dt><dd data-cfg="local"></dd></div>
+      <div><dt>📍 Endereço</dt><dd data-cfg="endereco"></dd></div>
+    </dl>
+    <div class="acoes">
+      <button id="btnAgenda" type="button">📅 Adicionar ao calendário</button>
+      <a id="btnMapa" target="_blank" rel="noopener">🗺️ Ver no mapa</a>
+    </div>
+    <div id="agendas" class="acoes" hidden>
+      <a id="agGoogle" target="_blank" rel="noopener">Google Agenda</a>
+      <a id="agIcs" download="aniversario.ics">iPhone / Outlook</a>
+    </div>
+    <p id="avisoAgenda" class="aviso" role="status"></p>
+    <img class="enfeite" data-img="informacoes" alt="" loading="lazy">
+  </section>
+
+  <section class="cartao album">
+    <h3>Momentos especiais</h3>
+    <p class="sub">Toque em uma foto para ampliar</p>
+    <div id="galeria"></div>
+    <img class="enfeite" data-img="galeria" alt="" loading="lazy">
+  </section>
+
+  <section class="cartao fim">
+    <img class="enfeite" data-img="despedida" alt="" loading="lazy">
+    <h3>Esperamos você!</h3>
+    <button class="grande confirmar" type="button">CONFIRMAR PRESENÇA</button>
+    <button id="btnRever" type="button">🎁 Rever a abertura</button>
+  </section>
+</main>
+
+<div id="modalRsvp" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="tRsvp">
+  <form id="form" class="cartao" novalidate>
+    <button class="fechar" type="button" aria-label="Fechar">×</button>
+    <img id="imgRsvp" class="enfeite" data-img="confirmacao" alt="">
+    <h3 id="tRsvp">Confirmar presença</h3>
+    <label for="convidado">Seu nome completo</label>
+    <input id="convidado" autocomplete="name" maxlength="80">
+    <p id="erro" class="aviso" role="alert"></p>
+    <label for="acomp">Quantidade de acompanhantes</label>
+    <input id="acomp" type="number" inputmode="numeric" min="0" max="20" value="0">
+    <button class="grande" type="submit">Confirmar pelo WhatsApp</button>
+    <p class="nota">O WhatsApp abrirá com a mensagem pronta. Toque em <b>enviar</b> lá para concluir.</p>
+    <a id="linkZap" target="_blank" rel="noopener" hidden>Não abriu? Toque aqui</a>
+  </form>
+</div>
+
+<div id="modalFoto" class="modal" hidden role="dialog" aria-modal="true" aria-label="Fotografia">
+  <button class="fechar" type="button" aria-label="Fechar">×</button>
+  <button class="seta ant" type="button" aria-label="Foto anterior">‹</button>
+  <figure><img id="fotoGrande" alt=""><figcaption id="legenda"></figcaption></figure>
+  <button class="seta prox" type="button" aria-label="Próxima foto">›</button>
+</div>
+
+<noscript><p>Ative o JavaScript para abrir o convite.</p></noscript>
+<script src="config.js"></script>
+<script src="js/bento.js"></script>
+<script src="js/convite.js"></script>
+</body>
+</html>
